@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRRN Barre Dubai — Premium Barre Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--accent:#e891b2;--bg:#0a0a0a;--card:#141414;--text:#e0e0e0;--muted:#888}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+        h1,h2,h3{font-family:'Playfair Display',serif}
+        nav{position:fixed;top:0;width:100%;z-index:100;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(232,145,178,0.1)}
+        nav .logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#fff;letter-spacing:4px}
+        nav .logo span{color:var(--accent)}
+        nav ul{list-style:none;display:flex;gap:2rem}
+        nav ul a{color:var(--muted);text-decoration:none;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;transition:color 0.3s}
+        nav ul a:hover{color:var(--accent)}
+        .menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+        .menu-toggle span{width:24px;height:2px;background:#fff}
+        .hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;background:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1920&q=80') center/cover no-repeat}
+        .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,0.4),rgba(10,10,10,0.85))}
+        .hero-content{position:relative;z-index:1}
+        .hero h1{font-size:clamp(3rem,8vw,6rem);color:#fff;letter-spacing:8px;margin-bottom:1rem}
+        .hero p{font-size:1.1rem;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:2rem}
+        .hero .btn{display:inline-block;padding:1rem 3rem;border:1px solid var(--accent);color:var(--accent);text-decoration:none;text-transform:uppercase;letter-spacing:2px;font-size:0.85rem;transition:all 0.3s}
+        .hero .btn:hover{background:var(--accent);color:#0a0a0a}
+        section{padding:6rem 2rem;max-width:1200px;margin:0 auto}
+        .section-title{text-align:center;margin-bottom:4rem}
+        .section-title h2{font-size:2.5rem;color:#fff;margin-bottom:0.5rem}
+        .section-title .line{width:60px;height:2px;background:var(--accent);margin:1rem auto}
+        .section-title p{color:var(--muted);font-size:0.95rem}
+        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+        .about-img{width:100%;height:400px;object-fit:cover;border-radius:4px}
+        .about-text h3{font-size:1.8rem;color:#fff;margin-bottom:1rem}
+        .about-text p{color:var(--muted);line-height:1.8;margin-bottom:1rem}
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem}
+        .service-category{background:var(--card);padding:2.5rem;border-radius:4px;border:1px solid #1e1e1e}
+        .service-category h3{color:var(--accent);font-size:1.3rem;margin-bottom:1.5rem;letter-spacing:2px}
+        .service-item{display:flex;justify-content:space-between;padding:0.8rem 0;border-bottom:1px solid #1e1e1e}
+        .service-item:last-child{border-bottom:none}
+        .service-item .name{font-weight:500;color:#fff}
+        .service-item .desc{font-size:0.8rem;color:var(--muted);margin-top:0.2rem}
+        .service-item .price{color:var(--accent);font-weight:600;white-space:nowrap;margin-left:1rem}
+        .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+        .gallery-grid img{width:100%;height:300px;object-fit:cover;border-radius:4px;transition:transform 0.5s}
+        .gallery-grid img:hover{transform:scale(1.03)}
+        .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;text-align:center}
+        .contact-card{background:var(--card);padding:2.5rem;border-radius:4px;border:1px solid #1e1e1e}
+        .contact-card h3{color:var(--accent);font-size:1rem;letter-spacing:2px;margin-bottom:1rem;text-transform:uppercase}
+        .contact-card p{color:var(--muted);line-height:1.8}
+        footer{text-align:center;padding:3rem 2rem;border-top:1px solid #1a1a1a}
+        footer p{color:var(--muted);font-size:0.85rem}
+        footer a{color:var(--accent);text-decoration:none}
+        @media(max-width:768px){
+            nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(10,10,10,0.95);flex-direction:column;padding:2rem;gap:1.5rem}
+            nav ul.active{display:flex}.menu-toggle{display:flex}
+            .about-grid{grid-template-columns:1fr;gap:2rem}
+            .gallery-grid{grid-template-columns:1fr}
+            section{padding:4rem 1.5rem}
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">BRR<span>N</span></div>
+        <button class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('active')"><span></span><span></span><span></span></button>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#classes">Classes</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Premium Barre Studio</p>
+            <h1>BRRN</h1>
+            <a href="#classes" class="btn">View Classes</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-grid">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80" alt="BRRN studio" class="about-img">
+            <div class="about-text">
+                <h3>Burn. Sculpt. Transform.</h3>
+                <p>BRRN is Dubai's most exclusive barre studio, combining the grace of ballet with the intensity of strength training. Our signature method sculpts long, lean muscles while building core strength and flexibility.</p>
+                <p>Set in a stunning dark studio with mood lighting and curated playlists, every class at BRRN is an immersive experience that challenges your body and elevates your spirit.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="classes">
+        <div class="section-title"><h2>Classes</h2><div class="line"></div><p>Find your burn</p></div>
+        <div class="services-grid">
+            <div class="service-category">
+                <h3>Barre Classes</h3>
+                <div class="service-item"><div><div class="name">BRRN Classic</div><div class="desc">50 min — Full body barre sculpt</div></div><div class="price">AED 120</div></div>
+                <div class="service-item"><div><div class="name">BRRN Burn</div><div class="desc">45 min — High-intensity barre cardio</div></div><div class="price">AED 120</div></div>
+                <div class="service-item"><div><div class="name">BRRN Sculpt</div><div class="desc">55 min — Weights + barre fusion</div></div><div class="price">AED 130</div></div>
+                <div class="service-item"><div><div class="name">BRRN Flow</div><div class="desc">50 min — Barre + Pilates + stretch</div></div><div class="price">AED 120</div></div>
+            </div>
+            <div class="service-category">
+                <h3>Packages</h3>
+                <div class="service-item"><div><div class="name">5-Class Pack</div><div class="desc">Valid for 30 days</div></div><div class="price">AED 550</div></div>
+                <div class="service-item"><div><div class="name">10-Class Pack</div><div class="desc">Valid for 60 days</div></div><div class="price">AED 999</div></div>
+                <div class="service-item"><div><div class="name">Monthly Unlimited</div><div class="desc">Unlimited classes per month</div></div><div class="price">AED 1,500</div></div>
+                <div class="service-item"><div><div class="name">Private Session</div><div class="desc">1-on-1 with instructor</div></div><div class="price">AED 350</div></div>
+            </div>
+            <div class="service-category">
+                <h3>Specialty</h3>
+                <div class="service-item"><div><div class="name">Prenatal Barre</div><div class="desc">45 min — Safe, modified barre</div></div><div class="price">AED 130</div></div>
+                <div class="service-item"><div><div class="name">BRRN Express</div><div class="desc">30 min — Lunchtime power session</div></div><div class="price">AED 85</div></div>
+                <div class="service-item"><div><div class="name">BRRN & Brunch</div><div class="desc">Saturday class + brunch voucher</div></div><div class="price">AED 250</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-title"><h2>Gallery</h2><div class="line"></div></div>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Barre class" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80" alt="Studio" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=80" alt="Fitness" loading="lazy">
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title"><h2>Visit Us</h2><div class="line"></div></div>
+        <div class="contact-grid">
+            <div class="contact-card"><h3>Location</h3><p>City Walk, Building 4<br>Dubai, UAE</p></div>
+            <div class="contact-card"><h3>Hours</h3><p>Mon – Sat: 06:00 – 21:00<br>Sunday: 08:00 – 18:00</p></div>
+            <div class="contact-card"><h3>Book a Class</h3><p>+971 4 XXX XXXX<br>hello@brrn-dubai.com</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 BRRN Barre Dubai. All rights reserved.</p>
+        <p style="margin-top:0.5rem;">Website by <a href="https://elfennir.com" target="_blank">elfennir.com</a></p>
+    </footer>
+</body>
+</html>
